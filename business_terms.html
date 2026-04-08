@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Terms — ব্যবসায়িক শব্দাবলী</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #FDFCF8;
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', 'Noto Sans Bengali', serif;
+        }
+        ::selection {
+            background-color: #F9DB79;
+            color: #2C221C;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delay { animation: float 6s ease-in-out 2s infinite; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            opacity: 0;
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .term-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .term-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.06);
+        }
+        .term-card:hover .term-number {
+            background-color: #2C221C;
+            color: #FDFCF8;
+        }
+        .term-card:hover .term-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .category-btn {
+            transition: all 0.2s ease;
+        }
+        .category-btn.active {
+            background-color: #2C221C;
+            color: #FDFCF8;
+            border-color: #2C221C;
+        }
+        .category-btn:not(.active):hover {
+            border-color: #2C221C;
+            color: #2C221C;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2C221C;
+            box-shadow: 0 0 0 3px rgba(249, 219, 121, 0.4);
+        }
+
+        .toast {
+            animation: slideIn 0.4s ease-out, slideOut 0.4s ease-in 2.6s forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(100px); opacity: 0; }
+        }
+
+        .back-to-top {
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+
+        .bookmark-btn {
+            transition: all 0.2s ease;
+        }
+        .bookmark-btn.bookmarked {
+            color: #F9DB79;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .stat-pulse::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid #F9DB79;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#2C221C',
+                        'brand-dark': '#1E1612',
+                        'brand-cream': '#FDFCF8',
+                        'brand-yellow': '#F9DB79',
+                        'brand-light': '#F5F2E8',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-brand-black">
+
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-[100] bg-brand-light">
+        <div id="progressBar" class="progress-bar h-full bg-brand-yellow" style="width: 0%"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-1 left-0 right-0 z-50 px-4 md:px-6 py-4">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between bg-white/80 backdrop-blur-md rounded-full px-6 md:px-8 py-3 border border-black/5" style="box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05);">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <i data-lucide="book-open" class="w-4 h-4 text-brand-black"></i>
+                </div>
+                <span class="font-serif-display text-lg font-semibold tracking-tight hidden sm:block">BizTerms</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span id="termCounter" class="text-xs font-medium tracking-wider text-brand-black/50 uppercase hidden sm:block">৭০টি শব্দ</span>
+                <button onclick="scrollToTop()" class="w-9 h-9 rounded-full bg-brand-light flex items-center justify-center hover:bg-brand-yellow transition-colors duration-200">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[70vh] md:min-h-[80vh] flex items-center justify-center pt-32 pb-16 px-6 overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-brand-yellow/20 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl animate-float-delay"></div>
+        <div class="absolute top-40 left-1/4 w-3 h-3 bg-brand-yellow rounded-full animate-float opacity-60"></div>
+        <div class="absolute top-60 right-1/3 w-2 h-2 bg-brand-black rounded-full animate-float-delay opacity-30"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-brand-light rounded-full px-4 py-2 mb-8 fade-up" style="animation-delay: 0.1s;">
+                <span class="w-2 h-2 bg-brand-yellow rounded-full"></span>
+                <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-black/60">ব্যবসায়িক শব্দাবলী</span>
+            </div>
+
+            <h1 class="font-serif-display text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.9] mb-8 fade-up" style="animation-delay: 0.2s;">
+                Business<br>
+                <span class="text-brand-yellow" style="text-shadow: 0 4px 20px rgba(249,219,121,0.3);">Terms</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-brand-black/60 max-w-2xl mx-auto leading-relaxed mb-10 fade-up" style="animation-delay: 0.35s;">
+                ব্যবসার জগতের ৭০টি গুরুত্বপূর্ণ শব্দ ও তাদের অর্থ —<br class="hidden md:block">
+                অর্থ, প্রযুক্তি, মার্কেটিং থেকে কর্পোরেট ভাষা পর্যন্ত।
+            </p>
+
+            <!-- Stats -->
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 fade-up" style="animation-delay: 0.5s;">
+                <div class="text-center relative">
+                    <div class="font-serif-display text-4xl md:text-5xl font-semibold text-brand-black">৫</div>
+                    <div class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-black/50 mt-1">ক্যাটাগরি</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-serif-display text-4xl md:text-5xl font-semibold text-brand-black">৭০</div>
+                    <div class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-black/50 mt-1">শব্দ</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-serif-display text-4xl md:text-5xl font-semibold text-brand-black">১০০<span class="text-brand-yellow">%</span></div>
+                    <div class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-black/50 mt-1">বাংলায়</div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="mt-16 fade-up" style="animation-delay: 0.65s;">
+                <a href="#search" class="inline-flex flex-col items-center gap-2 text-brand-black/30 hover:text-brand-black/60 transition-colors">
+                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase">নিচে স্ক্রল করুন</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section id="search" class="sticky top-[72px] z-40 bg-brand-cream/90 backdrop-blur-lg border-b border-black/5 py-6 px-4 md:px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- Search Bar -->
+            <div class="relative mb-5">
+                <i data-lucide="search" class="absolute left-4 md:left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-black/30"></i>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="শব্দ খুঁজুন... (যেমন: ROI, Margin, B2B)" 
+                    class="search-input w-full bg-white border border-black/10 rounded-2xl pl-12 md:pl-14 pr-12 md:pr-14 py-4 md:py-5 text-base md:text-lg transition-all duration-200"
+                    oninput="filterTerms()"
+                >
+                <button id="clearSearch" onclick="clearSearchInput()" class="absolute right-4 md:right-5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-brand-light flex items-center justify-center hover:bg-brand-yellow transition-colors duration-200 hidden">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="flex gap-2 md:gap-3 overflow-x-auto no-scrollbar pb-1">
+                <button class="category-btn active flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 text-xs md:text-sm font-semibold tracking-wide" onclick="filterCategory('all', this)">
+                    সব দেখুন <span class="ml-1 opacity-60">৭০</span>
+                </button>
+                <button class="category-btn flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 bg-white text-xs md:text-sm font-semibold tracking-wide text-brand-black/70" onclick="filterCategory('finance', this)">
+                    💰 অর্থ ও লভ্যাংশ <span class="ml-1 opacity-60">১২</span>
+                </button>
+                <button class="category-btn flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 bg-white text-xs md:text-sm font-semibold tracking-wide text-brand-black/70" onclick="filterCategory('systems', this)">
+                    ⚙️ সিস্টেম ও প্রযুক্তি <span class="ml-1 opacity-60">৬</span>
+                </button>
+                <button class="category-btn flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 bg-white text-xs md:text-sm font-semibold tracking-wide text-brand-black/70" onclick="filterCategory('market', this)">
+                    🏪 বাজার ও মডেল <span class="ml-1 opacity-60">১১</span>
+                </button>
+                <button class="category-btn flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 bg-white text-xs md:text-sm font-semibold tracking-wide text-brand-black/70" onclick="filterCategory('sales', this)">
+                    🤝 সেলস ও গ্রাহক <span class="ml-1 opacity-60">২২</span>
+                </button>
+                <button class="category-btn flex-shrink-0 px-4 md:px-5 py-2.5 rounded-full border border-black/10 bg-white text-xs md:text-sm font-semibold tracking-wide text-brand-black/70" onclick="filterCategory('slang', this)">
+                    💬 কর্পোরেট ভাষা <span class="ml-1 opacity-60">১৯</span>
+                </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="mt-4 flex items-center justify-between">
+                <p id="resultCount" class="text-sm text-brand-black/50">৭০টি শব্দ দেখাচ্ছে</p>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleView('grid')" id="gridBtn" class="w-8 h-8 rounded-lg bg-brand-black text-white flex items-center justify-center">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="toggleView('list')" id="listBtn" class="w-8 h-8 rounded-lg bg-brand-light text-brand-black/50 flex items-center justify-center hover:bg-brand-black/10 transition-colors">
+                        <i data-lucide="list" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Grid -->
+    <main class="max-w-[1400px] mx-auto px-4 md:px-6 py-10 md:py-16">
+        <div id="termsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            <!-- Terms will be injected by JS -->
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="hidden text-center py-24">
+            <div class="w-20 h-20 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="search-x" class="w-8 h-8 text-brand-black/30"></i>
+            </div>
+            <h3 class="font-serif-display text-2xl font-medium mb-3">কোনো শব্দ পাওয়া যায়নি</h3>
+            <p class="text-brand-black/50 mb-6">অনুগ্রহ করে ভিন্ন কোনো শব্দ দিয়ে খুঁজুন</p>
+            <button onclick="clearSearchInput()" class="inline-flex items-center gap-2 bg-brand-black text-white px-6 py-3 rounded-full text-sm font-semibold tracking-wide hover:bg-brand-dark transition-colors">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                রিসেট করুন
+            </button>
+        </div>
+    </main>
+
+    <!-- Bookmark Section -->
+    <section id="bookmarkSection" class="hidden max-w-[1400px] mx-auto px-4 md:px-6 pb-16">
+        <div class="bg-brand-yellow/10 border-2 border-brand-yellow/30 rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 bg-brand-yellow rounded-full flex items-center justify-center">
+                    <i data-lucide="bookmark" class="w-5 h-5 text-brand-black"></i>
+                </div>
+                <h2 class="font-serif-display text-2xl md:text-3xl font-medium tracking-tight">আপনার সংরক্ষিত শব্দ</h2>
+            </div>
+            <div id="bookmarkList" class="space-y-3">
+                <!-- Bookmarks will appear here -->
+            </div>
+            <p id="noBookmarks" class="text-brand-black/50 text-sm">এখনো কোনো শব্দ সংরক্ষণ করা হয়নি। যেকোনো শব্দের বুকমার্ক আইকনে ক্লিক করুন।</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white/70 mt-8">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-16 md:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-brand-yellow rounded-full flex items-center justify-center">
+                            <i data-lucide="book-open" class="w-5 h-5 text-brand-black"></i>
+                        </div>
+                        <span class="font-serif-display text-2xl font-semibold text-white">BizTerms</span>
+                    </div>
+                    <p class="text-white/50 leading-relaxed max-w-md">
+                        ব্যবসার জগতের গুরুত্বপূর্ণ শব্দাবলী সহজ বাংলায়। নতুন উদ্যোক্তা, শিক্ষার্থী এবং পেশাদারদের জন্য।
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-white/40 mb-4">ক্যাটাগরি</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li><a href="#" onclick="filterCategory('finance', document.querySelectorAll('.category-btn')[1]); scrollToSearch();" class="hover:text-brand-yellow transition-colors">অর্থ ও লভ্যাংশ</a></li>
+                            <li><a href="#" onclick="filterCategory('systems', document.querySelectorAll('.category-btn')[2]); scrollToSearch();" class="hover:text-brand-yellow transition-colors">সিস্টেম ও প্রযুক্তি</a></li>
+                            <li><a href="#" onclick="filterCategory('market', document.querySelectorAll('.category-btn')[3]); scrollToSearch();" class="hover:text-brand-yellow transition-colors">বাজার ও মডেল</a></li>
+                            <li><a href="#" onclick="filterCategory('sales', document.querySelectorAll('.category-btn')[4]); scrollToSearch();" class="hover:text-brand-yellow transition-colors">সেলস ও গ্রাহক</a></li>
+                            <li><a href="#" onclick="filterCategory('slang', document.querySelectorAll('.category-btn')[5]); scrollToSearch();" class="hover:text-brand-yellow transition-colors">কর্পোরেট ভাষা</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-white/40 mb-4">তথ্য</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li>মোট শব্দ: ৭০টি</li>
+                            <li>ক্যাটাগরি: ৫টি</li>
+                            <li>ভাষা: বাংলা</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-white/30">© ২০২৫ BizTerms — শিক্ষামূলক উদ্দেশ্যে তৈরি</p>
+                <div class="flex items-center gap-1 text-xs text-white/30">
+                    <span>তৈরি করা হয়েছে</span>
+                    <i data-lucide="heart" class="w-3 h-3 text-brand-yellow"></i>
+                    <span>দিয়ে</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] flex flex-col gap-2 items-center"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="scrollToTop()" class="back-to-top fixed bottom-6 right-6 z-50 w-12 h-12 bg-brand-black text-white rounded-full flex items-center justify-center shadow-xl hover:bg-brand-dark transition-colors">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // ==================== DATA ====================
+        const termsData = [
+            // Finance & Profit (1-12)
+            { id: 1, term: "ROI", termFull: "Return on Investment", meaning: "বিনিয়োগের বিপরীতে অর্জিত লাভ।", category: "finance", icon: "trending-up", color: "emerald" },
+            { id: 2, term: "Incentivize", termFull: "", meaning: "কোনো কাজ করার জন্য উৎসাহ বা বোনাস দেওয়া।", category: "finance", icon: "gift", color: "amber" },
+            { id: 3, term: "Monetize", termFull: "", meaning: "কোনো পণ্য বা সেবা থেকে টাকা আয় করার প্রক্রিয়া।", category: "finance", icon: "coins", color: "yellow" },
+            { id: 4, term: "Deliverable", termFull: "", meaning: "গ্রাহককে দেওয়ার মতো তৈরি পণ্য বা সেবা।", category: "finance", icon: "package-check", color: "blue" },
+            { id: 5, term: "Margin", termFull: "", meaning: "বিক্রয় মূল্য এবং উৎপাদন খরচের মধ্যে পার্থক্য বা লাভ।", category: "finance", icon: "percent", color: "purple" },
+            { id: 6, term: "Accounts Payable", termFull: "", meaning: "যে টাকা আপনার ব্যবসা অন্যকে দিতে বাধ্য (বাকি কেনা)।", category: "finance", icon: "file-output", color: "red" },
+            { id: 7, term: "Accounts Receivable", termFull: "", meaning: "যে টাকা অন্য কেউ আপনার ব্যবসাকে দিবে (বাকি বিক্রি)।", category: "finance", icon: "file-input", color: "green" },
+            { id: 8, term: "Capital", termFull: "", meaning: "ব্যবসা শুরু বা চালানোর জন্য প্রয়োজনীয় মূলধন বা টাকা।", category: "finance", icon: "landmark", color: "indigo" },
+            { id: 9, term: "Fixed Costs", termFull: "", meaning: "ব্যবসার এমন খরচ যা বিক্রি বাড়লে বা কমলে পরিবর্তন হয় না (যেমন: ভাড়া)।", category: "finance", icon: "lock", color: "slate" },
+            { id: 10, term: "Variable Costs", termFull: "", meaning: "উৎপাদন বা বিক্রির সাথে যে খরচ বাড়ে-কমে (যেমন: কাঁচামাল)।", category: "finance", icon: "bar-chart-3", color: "orange" },
+            { id: 11, term: "Gross", termFull: "", meaning: "কর বা খরচ বাদ দেওয়ার আগের মোট হিসাব।", category: "finance", icon: "calculator", color: "teal" },
+            { id: 12, term: "Net", termFull: "", meaning: "কর ও সব খরচ বাদ দেওয়ার পর আসল বা নিট হিসাব।", category: "finance", icon: "target", color: "pink" },
+
+            // Systems & Tech (13-18)
+            { id: 13, term: "Benchmarking", termFull: "", meaning: "নিজের ব্যবসার পারফরম্যান্স অন্যের সাথে তুলনা করে যাচাই করা।", category: "systems", icon: "scale", color: "cyan" },
+            { id: 14, term: "SWOT", termFull: "Strength, Weakness, Opportunity, Threat", meaning: "শক্তি, দুর্বলতা, সুযোগ ও হুমকি বিশ্লেষণ।", category: "systems", icon: "grid-3x3", color: "violet" },
+            { id: 15, term: "KPI", termFull: "Key Performance Indicator", meaning: "ব্যবসার সফলতা মাপার নির্দিষ্ট লক্ষ্যমাত্রা।", category: "systems", icon: "gauge", color: "rose" },
+            { id: 16, term: "Metrics", termFull: "", meaning: "ব্যবসার কর্মক্ষমতা পরিমাপ করার সংখ্যাগত মান।", category: "systems", icon: "hash", color: "sky" },
+            { id: 17, term: "Performance Review", termFull: "", meaning: "কর্মচারীদের কাজের মান মূল্যায়ন করা।", category: "systems", icon: "clipboard-check", color: "lime" },
+            { id: 18, term: "R&D", termFull: "Research & Development", meaning: "নতুন পণ্য বা প্রযুক্তি উদ্ভাবনের জন্য গবেষণা।", category: "systems", icon: "flask-conical", color: "fuchsia" },
+
+            // Business Models & Market (19-29)
+            { id: 19, term: "B2B", termFull: "Business to Business", meaning: "এক ব্যবসা থেকে অন্য ব্যবসার কাছে বিক্রি।", category: "market", icon: "building-2", color: "blue" },
+            { id: 20, term: "B2C", termFull: "Business to Consumer", meaning: "সরাসরি সাধারণ গ্রাহকের কাছে বিক্রি।", category: "market", icon: "shopping-bag", color: "pink" },
+            { id: 21, term: "B2G", termFull: "Business to Government", meaning: "সরকারের কাছে পণ্য বা সেবা বিক্রি।", category: "market", icon: "landmark", color: "indigo" },
+            { id: 22, term: "C2C", termFull: "Consumer to Consumer", meaning: "এক গ্রাহক থেকে অন্য গ্রাহকের কাছে বিক্রি।", category: "market", icon: "users", color: "teal" },
+            { id: 23, term: "D2C", termFull: "Direct to Consumer", meaning: "কোনো মাধ্যম ছাড়া সরাসরি গ্রাহকের কাছে পৌঁছানো।", category: "market", icon: "rocket", color: "orange" },
+            { id: 24, term: "White Label", termFull: "", meaning: "অন্যের তৈরি পণ্য নিজের ব্র্যান্ড নামে বিক্রি করা।", category: "market", icon: "tag", color: "slate" },
+            { id: 25, term: "Niche", termFull: "", meaning: "বড় বাজারের একটি নির্দিষ্ট ছোট অংশ (যেমন: শুধু গেমিং মাউস)।", category: "market", icon: "crosshair", color: "red" },
+            { id: 26, term: "Marketing", termFull: "", meaning: "পণ্য প্রচার ও বিক্রির সামগ্রিক কার্যক্রম।", category: "market", icon: "megaphone", color: "amber" },
+            { id: 27, term: "Market Research", termFull: "", meaning: "গ্রাহকদের চাহিদা ও পছন্দ নিয়ে তথ্য সংগ্রহ।", category: "market", icon: "search", color: "green" },
+            { id: 28, term: "Market Penetration", termFull: "", meaning: "বিদ্যমান বাজারে নিজের পণ্যের দখল বাড়ানো।", category: "market", icon: "arrow-up-right", color: "emerald" },
+            { id: 29, term: "Market Share", termFull: "", meaning: "পুরো বাজারের কত শতাংশ আপনার কোম্পানির দখলে।", category: "market", icon: "pie-chart", color: "purple" },
+
+            // Sales & CX (30-51)
+            { id: 30, term: "Sales Funnel", termFull: "", meaning: "গ্রাহকের পণ্য চেনা থেকে কেনা পর্যন্ত ধাপগুলো।", category: "sales", icon: "filter", color: "blue" },
+            { id: 31, term: "Lead", termFull: "", meaning: "সম্ভাব্য গ্রাহক যার তথ্য আপনার কাছে আছে।", category: "sales", icon: "user-plus", color: "cyan" },
+            { id: 32, term: "Conversion", termFull: "", meaning: "ভিজিটর থেকে ক্রেতায় পরিণত হওয়া।", category: "sales", icon: "repeat", color: "green" },
+            { id: 33, term: "Churn Rate", termFull: "", meaning: "কত শতাংশ গ্রাহক আপনার সার্ভিস ছেড়ে চলে যাচ্ছে।", category: "sales", icon: "user-minus", color: "red" },
+            { id: 34, term: "Customer Journey", termFull: "", meaning: "পণ্য কেনার পুরো প্রক্রিয়া বা অভিজ্ঞতা।", category: "sales", icon: "route", color: "violet" },
+            { id: 35, term: "Touchpoint", termFull: "", meaning: "গ্রাহক যেখানেই আপনার ব্র্যান্ডের সংস্পর্শে আসে।", category: "sales", icon: "map-pin", color: "pink" },
+            { id: 36, term: "Engagement", termFull: "", meaning: "গ্রাহকের সাথে ব্র্যান্ডের মিথস্ক্রিয়া (লাইক, কমেন্ট বা কথা বলা)।", category: "sales", icon: "heart-handshake", color: "rose" },
+            { id: 37, term: "Retention", termFull: "", meaning: "পুরনো গ্রাহকদের ধরে রাখার ক্ষমতা।", category: "sales", icon: "shield-check", color: "emerald" },
+            { id: 38, term: "Acquisition", termFull: "", meaning: "নতুন গ্রাহক পাওয়ার প্রক্রিয়া।", category: "sales", icon: "user-check", color: "teal" },
+            { id: 39, term: "Pain Point", termFull: "", meaning: "গ্রাহকের সমস্যা যা আপনার পণ্য সমাধান করবে।", category: "sales", icon: "alert-circle", color: "orange" },
+            { id: 40, term: "Value Proposition", termFull: "", meaning: "আপনার পণ্য কেন সেরা তার ব্যাখ্যা।", category: "sales", icon: "star", color: "amber" },
+            { id: 41, term: "E-commerce", termFull: "", meaning: "ইন্টারনেটে পণ্য কেনাবেচা।", category: "sales", icon: "globe", color: "indigo" },
+            { id: 42, term: "Brick and Mortar", termFull: "", meaning: "বাস্তব দোকান বা শোরুম।", category: "sales", icon: "store", color: "slate" },
+            { id: 43, term: "Omnichannel", termFull: "", meaning: "সব মাধ্যমে (অনলাইন ও অফলাইন) একই রকম সেবা দেওয়া।", category: "sales", icon: "layers", color: "fuchsia" },
+            { id: 44, term: "BOPIS", termFull: "Buy Online, Pick Up In Store", meaning: "অনলাইনে কিনে দোকান থেকে পণ্য সংগ্রহ করা।", category: "sales", icon: "shopping-cart", color: "sky" },
+            { id: 45, term: "User Interface", termFull: "UI", meaning: "ওয়েবসাইট বা অ্যাপের দৃশ্যমান অংশ।", category: "sales", icon: "monitor", color: "purple" },
+            { id: 46, term: "User Experience", termFull: "UX", meaning: "পণ্য বা অ্যাপ ব্যবহার করে গ্রাহকের সামগ্রিক অনুভূতি।", category: "sales", icon: "smile", color: "yellow" },
+            { id: 47, term: "Optimization", termFull: "", meaning: "কোনো কাজ আরও দক্ষভাবে করার প্রক্রিয়া।", category: "sales", icon: "zap", color: "lime" },
+            { id: 48, term: "A/B Testing", termFull: "", meaning: "দুটি ভার্সন তুলনা করে দেখা কোনটি ভালো কাজ করে।", category: "sales", icon: "git-compare", color: "cyan" },
+            { id: 49, term: "MOFU", termFull: "Middle Of The Funnel", meaning: "সেলস ফানেলের মাঝখানের ধাপ।", category: "sales", icon: "git-branch", color: "blue" },
+            { id: 50, term: "BOFU", termFull: "Bottom Of The Funnel", meaning: "কেনার ঠিক আগের চূড়ান্ত ধাপ।", category: "sales", icon: "check-circle", color: "green" },
+            { id: 51, term: "User Experience", termFull: "UX (বিস্তারিত)", meaning: "গ্রাহকের ব্যবহারের অভিজ্ঞতা।", category: "sales", icon: "sparkles", color: "amber" },
+
+            // Corporate Slang (52-70)
+            { id: 52, term: "Run With It", termFull: "", meaning: "একটি আইডিয়া নিয়ে কাজ এগিয়ে নেওয়া।", category: "slang", icon: "play", color: "blue" },
+            { id: 53, term: "Loop You In", termFull: "", meaning: "কাউকে আলোচনার অন্তর্ভুক্ত করা।", category: "slang", icon: "circle", color: "green" },
+            { id: 54, term: "Live And Breathe It", termFull: "", meaning: "সারাক্ষণ একটি কাজ নিয়ে মগ্ন থাকা।", category: "slang", icon: "wind", color: "cyan" },
+            { id: 55, term: "Be Proactive", termFull: "", meaning: "আগে থেকেই উদ্যোগী হওয়া।", category: "slang", icon: "lightbulb", color: "amber" },
+            { id: 56, term: "Don't Go There", termFull: "", meaning: "এখন এই বিষয়ে আলোচনা না করা।", category: "slang", icon: "ban", color: "red" },
+            { id: 57, term: "A Walk In The Park", termFull: "", meaning: "খুব সহজ কোনো কাজ।", category: "slang", icon: "trees", color: "emerald" },
+            { id: 58, term: "Take It To The Next Level", termFull: "", meaning: "কাজের মান আরও উন্নত করা।", category: "slang", icon: "arrow-up-circle", color: "violet" },
+            { id: 59, term: "Aggressive Timeline", termFull: "", meaning: "খুব কম সময়ে কাজ শেষ করার লক্ষ্য।", category: "slang", icon: "clock", color: "orange" },
+            { id: 60, term: "4th And Inches", termFull: "", meaning: "কাজের একেবারে শেষ পর্যায়ে চলে আসা।", category: "slang", icon: "flag", color: "red" },
+            { id: 61, term: "Manage The Optics", termFull: "", meaning: "বিষয়টিকে মানুষের কাছে ইতিবাচকভাবে উপস্থাপন করা।", category: "slang", icon: "eye", color: "indigo" },
+            { id: 62, term: "Circle Back", termFull: "", meaning: "পরে আবার এই বিষয়ে আলোচনা করা।", category: "slang", icon: "rotate-ccw", color: "teal" },
+            { id: 63, term: "Ballpark", termFull: "", meaning: "আনুমানিক একটি হিসাব দেওয়া।", category: "slang", icon: "circle-dot", color: "slate" },
+            { id: 64, term: "Think Outside The Box", termFull: "", meaning: "গতানুগতিক চিন্তার বাইরে সৃজনশীল কিছু ভাবা।", category: "slang", icon: "box", color: "pink" },
+            { id: 65, term: "Sharpen Your Pencils", termFull: "", meaning: "নতুন এবং আরও ভালো আইডিয়া নিয়ে আসা।", category: "slang", icon: "pencil", color: "yellow" },
+            { id: 66, term: "Not Enough Boots On The Ground", termFull: "", meaning: "কাজ করার মতো যথেষ্ট মানুষ না থাকা।", category: "slang", icon: "users-round", color: "rose" },
+            { id: 67, term: "Housekeeping", termFull: "", meaning: "ছোটখাটো সাংগঠনিক বা রুটিন কাজ।", category: "slang", icon: "home", color: "sky" },
+            { id: 68, term: "Clean House", termFull: "", meaning: "বড় পরিসরে কর্মী ছাঁটাই বা পরিবর্তন।", category: "slang", icon: "broom", color: "lime" },
+            { id: 69, term: "Square The Circle", termFull: "", meaning: "অসম্ভব বা খুব কঠিন কিছু করার চেষ্টা।", category: "slang", icon: "triangle", color: "fuchsia" },
+            { id: 70, term: "Cash Cow", termFull: "", meaning: "এমন পণ্য যা থেকে প্রতিনিয়ত ভালো লাভ আসে।", category: "slang", icon: "milk", color: "amber" },
+        ];
+
+        const categoryNames = {
+            finance: "অর্থ ও লভ্যাংশ",
+            systems: "সিস্টেম ও প্রযুক্তি",
+            market: "বাজার ও মডেল",
+            sales: "সেলস ও গ্রাহক",
+            slang: "কর্পোরেট ভাষা"
+        };
+
+        const categoryEmojis = {
+            finance: "💰",
+            systems: "⚙️",
+            market: "🏪",
+            sales: "🤝",
+            slang: "💬"
+        };
+
+        const colorMap = {
+            emerald: { bg: "bg-emerald-50", text: "text-emerald-600", dot: "bg-emerald-400" },
+            amber: { bg: "bg-amber-50", text: "text-amber-600", dot: "bg-amber-400" },
+            yellow: { bg: "bg-yellow-50", text: "text-yellow-700", dot: "bg-yellow-400" },
+            blue: { bg: "bg-blue-50", text: "text-blue-600", dot: "bg-blue-400" },
+            purple: { bg: "bg-purple-50", text: "text-purple-600", dot: "bg-purple-400" },
+            red: { bg: "bg-red-50", text: "text-red-600", dot: "bg-red-400" },
+            green: { bg: "bg-green-50", text: "text-green-600", dot: "bg-green-400" },
+            indigo: { bg: "bg-indigo-50", text: "text-indigo-600", dot: "bg-indigo-400" },
+            slate: { bg: "bg-slate-50", text: "text-slate-600", dot: "bg-slate-400" },
+            orange: { bg: "bg-orange-50", text: "text-orange-600", dot: "bg-orange-400" },
+            teal: { bg: "bg-teal-50", text: "text-teal-600", dot: "bg-teal-400" },
+            pink: { bg: "bg-pink-50", text: "text-pink-600", dot: "bg-pink-400" },
+            cyan: { bg: "bg-cyan-50", text: "text-cyan-600", dot: "bg-cyan-400" },
+            violet: { bg: "bg-violet-50", text: "text-violet-600", dot: "bg-violet-400" },
+            rose: { bg: "bg-rose-50", text: "text-rose-600", dot: "bg-rose-400" },
+            sky: { bg: "bg-sky-50", text: "text-sky-600", dot: "bg-sky-400" },
+            lime: { bg: "bg-lime-50", text: "text-lime-600", dot: "bg-lime-400" },
+            fuchsia: { bg: "bg-fuchsia-50", text: "text-fuchsia-600", dot: "bg-fuchsia-400" },
+        };
+
+        // ==================== STATE ====================
+        let currentCategory = 'all';
+        let currentView = 'grid';
+        let bookmarks = JSON.parse(localStorage.getItem('bizTermsBookmarks') || '[]');
+
+        // ==================== RENDER ====================
+        function renderTerms(filteredTerms) {
+            const container = document.getElementById('termsContainer');
+            const noResults = document.getElementById('noResults');
+            const resultCount = document.getElementById('resultCount');
+
+            if (filteredTerms.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                resultCount.textContent = 'কোনো শব্দ পাওয়া যায়নি';
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            resultCount.textContent = `${toBanglaNum(filteredTerms.length)}টি শব্দ দেখাচ্ছে`;
+
+            if (currentView === 'grid') {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5';
+                container.innerHTML = filteredTerms.map((t, i) => createGridCard(t, i)).join('');
+            } else {
+                container.className = 'flex flex-col gap-3';
+                container.innerHTML = filteredTerms.map((t, i) => createListCard(t, i)).join('');
+            }
+
+            lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+        }
+
+        function createGridCard(t, index) {
+            const colors = colorMap[t.color] || colorMap.slate;
+            const isBookmarked = bookmarks.includes(t.id);
+            return `
+                <div class="term-card bg-white rounded-2xl p-6 border border-black/5 fade-up cursor-default" style="animation-delay: ${index * 0.03}s;" data-id="${t.id}" data-category="${t.category}">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="term-number w-10 h-10 rounded-xl ${colors.bg} flex items-center justify-center transition-all duration-300">
+                                <span class="text-xs font-bold ${colors.text}">${toBanglaNum(t.id)}</span>
+                            </div>
+                            <div class="term-icon w-10 h-10 rounded-xl ${colors.bg} flex items-center justify-center transition-all duration-300">
+                                <i data-lucide="${t.icon}" class="w-5 h-5 ${colors.text}"></i>
+                            </div>
+                        </div>
+                        <button onclick="toggleBookmark(${t.id}, event)" class="bookmark-btn w-8 h-8 rounded-lg flex items-center justify-center hover:bg-brand-light transition-colors ${isBookmarked ? 'bookmarked' : 'text-brand-black/20'}">
+                            <i data-lucide="bookmark" class="w-4 h-4" ${isBookmarked ? 'fill="currentColor"' : ''}></i>
+                        </button>
+                    </div>
+                    <div class="mb-1">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold tracking-[0.15em] uppercase ${colors.text} ${colors.bg} px-2 py-0.5 rounded-full">
+                            ${categoryEmojis[t.category]} ${categoryNames[t.category]}
+                        </span>
+                    </div>
+                    <h3 class="font-serif-display text-xl font-medium tracking-tight mb-1">${t.term}</h3>
+                    ${t.termFull ? `<p class="text-xs text-brand-black/40 font-medium tracking-wide mb-3">${t.termFull}</p>` : '<div class="mb-3"></div>'}
+                    <p class="text-sm text-brand-black/60 leading-relaxed">${t.meaning}</p>
+                </div>
+            `;
+        }
+
+        function createListCard(t, index) {
+            const colors = colorMap[t.color] || colorMap.slate;
+            const isBookmarked = bookmarks.includes(t.id);
+            return `
+                <div class="term-card bg-white rounded-xl p-4 md:p-5 border border-black/5 flex items-center gap-4 fade-up" style="animation-delay: ${index * 0.02}s;" data-id="${t.id}" data-category="${t.category}">
+                    <div class="term-number w-10 h-10 flex-shrink-0 rounded-lg ${colors.bg} flex items-center justify-center transition-all duration-300">
+                        <span class="text-xs font-bold ${colors.text}">${toBanglaNum(t.id)}</span>
+                    </div>
+                    <div class="flex-shrink-0 w-8 h-8 rounded-lg ${colors.bg} flex items-center justify-center term-icon transition-all duration-300">
+                        <i data-lucide="${t.icon}" class="w-4 h-4 ${colors.text}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-serif-display text-base font-medium tracking-tight">${t.term}</h3>
+                            ${t.termFull ? `<span class="text-xs text-brand-black/40">(${t.termFull})</span>` : ''}
+                        </div>
+                        <p class="text-sm text-brand-black/50 leading-relaxed truncate">${t.meaning}</p>
+                    </div>
+                    <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase ${colors.text} ${colors.bg} px-2.5 py-1 rounded-full flex-shrink-0">
+                        ${categoryEmojis[t.category]} ${categoryNames[t.category]}
+                    </span>
+                    <button onclick="toggleBookmark(${t.id}, event)" class="bookmark-btn w-8 h-8 flex-shrink-0 rounded-lg flex items-center justify-center hover:bg-brand-light transition-colors ${isBookmarked ? 'bookmarked' : 'text-brand-black/20'}">
+                        <i data-lucide="bookmark" class="w-4 h-4" ${isBookmarked ? 'fill="currentColor"' : ''}></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==================== FILTER ====================
+        function filterTerms() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearch');
+            clearBtn.classList.toggle('hidden', !query);
+
+            let filtered = termsData;
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(t => t.category === currentCategory);
+            }
+            if (query) {
+                filtered = filtered.filter(t =>
+                    t.term.toLowerCase().includes(query) ||
+                    t.termFull.toLowerCase().includes(query) ||
+                    t.meaning.includes(query) ||
+                    categoryNames[t.category].includes(query)
+                );
+            }
+            renderTerms(filtered);
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterTerms();
+        }
+
+        function clearSearchInput() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            filterTerms();
+        }
+
+        function scrollToSearch() {
+            document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== VIEW TOGGLE ====================
+        function toggleView(view) {
+            currentView = view;
+            document.getElementById('gridBtn').className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${view === 'grid' ? 'bg-brand-black text-white' : 'bg-brand-light text-brand-black/50 hover:bg-brand-black/10'}`;
+            document.getElementById('listBtn').className = `w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${view === 'list' ? 'bg-brand-black text-white' : 'bg-brand-light text-brand-black/50 hover:bg-brand-black/10'}`;
+            filterTerms();
+        }
+
+        // ==================== BOOKMARKS ====================
+        function toggleBookmark(id, event) {
+            event.stopPropagation();
+            const index = bookmarks.indexOf(id);
+            if (index > -1) {
+                bookmarks.splice(index, 1);
+                showToast('বুকমার্ক থেকে সরানো হয়েছে', 'remove');
+            } else {
+                bookmarks.push(id);
+                const term = termsData.find(t => t.id === id);
+                showToast(`"${term.term}" সংরক্ষিত হয়েছে`, 'add');
+            }
+            localStorage.setItem('bizTermsBookmarks', JSON.stringify(bookmarks));
+            filterTerms();
+            renderBookmarks();
+        }
+
+        function renderBookmarks() {
+            const section = document.getElementById('bookmarkSection');
+            const list = document.getElementById('bookmarkList');
+            const noMsg = document.getElementById('noBookmarks');
+
+            if (bookmarks.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            noMsg.classList.add('hidden');
+            list.innerHTML = bookmarks.map(id => {
+                const t = termsData.find(term => term.id === id);
+                const colors = colorMap[t.color] || colorMap.slate;
+                return `
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-3 border border-black/5">
+                        <div class="w-8 h-8 rounded-lg ${colors.bg} flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="${t.icon}" class="w-4 h-4 ${colors.text}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif-display text-sm font-medium">${t.term}</h4>
+                            <p class="text-xs text-brand-black/50 truncate">${t.meaning}</p>
+                        </div>
+                        <button onclick="toggleBookmark(${t.id}, event)" class="bookmark-btn bookmarked w-7 h-7 rounded-lg flex items-center justify-center hover:bg-brand-light transition-colors flex-shrink-0">
+                            <i data-lucide="bookmark" class="w-3.5 h-3.5" fill="currentColor"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium shadow-xl ${type === 'add' ? 'bg-brand-black text-white' : 'bg-white text-brand-black border border-black/10'}`;
+            const iconName = type === 'add' ? 'bookmark-check' : 'bookmark-minus';
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i> ${message}`;
+            container.appendChild(toast);
+            lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ==================== UTILS ====================
+        function toBanglaNum(num) {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, d => banglaDigits[d]);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== SCROLL EFFECTS ====================
+        window.addEventListener('scroll', () => {
+            // Progress bar
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Back to top
+            const backBtn = document.getElementById('backToTop');
+            backBtn.classList.toggle('visible', scrollTop > 500);
+        });
+
+        // ==================== KEYBOARD SHORTCUT ====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            if (e.key === 'Escape') {
+                clearSearchInput();
+                document.getElementById('searchInput').blur();
+            }
+        });
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons({ attrs: { strokeWidth: 1.5 } });
+            renderTerms(termsData);
+            renderBookmarks();
+        });
+    </script>
+</body>
+</html>
